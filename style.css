@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+:root {
+    --primary: #ec4899;
+    --text-main: #4a4a4a;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    /* Animated Gradient Background */
+    background: linear-gradient(-45deg, #fff0f5, #fbcfe8, #fce7f3, #ffe4e1);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-main);
+    padding-bottom: 90px; 
+    -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Handwritten Headings */
+h1, .page-title, .envelope-cover span {
+    font-family: 'Caveat', cursive;
+    font-size: 2.8rem;
+    color: var(--primary);
+    text-shadow: 2px 2px 4px rgba(236, 72, 153, 0.1);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Page Layout */
+.page-content {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+}
+
+.page-title {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.instruction {
+    color: #888;
+    font-size: rem;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero-image {
+    font-size: 5rem;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+/* Bottom Navigation (App-like) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Frosted Glass Effect */
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0 20px 0; /* Extra padding for phone swipe bars */
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.03);
+    z-index: 1000;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #a0aec0;
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 5px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Flip Cards (Memories) */
+
+.flip-card {
+    background-color: transparent;
+    width: auto;
+    height: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.flip-card-front {
+    background-color: #fbcfe8;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.flip-card-back {
+    background-color: white;
+    transform: rotateY(180deg);
+    font-size: 1rem;
+}
+
+/* Envelope Interaction */
+.envelope-container {
+    background: linear-gradient(145deg, #fce7f3, #fbcfe8);
+    padding: 50px 20px;
+    border-radius: 20px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(236, 72, 153, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid #ffffff;
+}
+
+.envelope-container:active {
+    transform: scale(0.95);
+}
+
+.envelope-cover {
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.letter-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    text-align: left;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Animations */
+.fade-in { animation: fadeIn 1s ease-in; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+/* --- NEW STYLES TO ADD TO YOUR CSS --- */
+
+/* Image Carousel for Home Page */
+.carousel {
+    gap: 15px;
+    padding: 10px 0;
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+.carousel::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Safari/Chrome */
+}
+.carousel img {
+    scroll-snap-align: center;
+    max-height: 400px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Update Flip Cards for Images */
+.flip-card {
+    height: 500px;
+    width: auto; /* Made slightly taller for pictures */
+}
+.flip-card-front {
+    padding: 0; /* Remove padding so image touches edges */
+    overflow: hidden;
+}
+.flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ensures picture fills the card without stretching */
+}
+
+/* Confetti Animation Elements */
+.confetti-piece {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    z-index: 9999;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
